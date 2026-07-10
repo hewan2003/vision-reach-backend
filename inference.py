@@ -61,12 +61,3 @@ def cleanup_tmp(path: str) -> None:
         os.remove(path)
     except OSError:
         pass
-
-
-async def classify_image(file: UploadFile, space: str, token: str, label_to_class: dict) -> tuple[int, str, float]:
-    tmp_path = await save_upload_to_tmp(file)
-    try:
-        raw = run_gradio_predict(space, token, tmp_path)
-        return parse_classification(raw, label_to_class)
-    finally:
-        cleanup_tmp(tmp_path)

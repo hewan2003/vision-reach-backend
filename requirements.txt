@@ -3,3 +3,5 @@ uvicorn[standard]==0.51.0
 python-multipart==0.0.32
 gradio_client==2.5.0
 pydantic==2.13.4
+reportlab==5.0.0
+Pillow==12.3.0
