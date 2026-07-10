@@ -30,7 +30,7 @@ curl -X POST http://localhost:8000/predict/glaucoma -F "file=@sample.jpg"
 1. `npm i -g vercel && vercel login`
 2. From this `backend/` directory: `vercel` (first run creates the project). Set the Vercel project's **Root Directory** to `backend` if deploying from the repo root instead.
 3. Set env vars (Project Settings → Environment Variables, or `vercel env add <NAME>`): `HF_TOKEN`, `DR_SPACE`, `GLAUCOMA_SPACE`, `ALLOWED_ORIGINS`.
-4. Enable Fluid Compute for the project (Settings → Functions) so the `maxDuration: 60` in `vercel.json` is honored — Hobby's non-Fluid ceiling is otherwise 10s, too short for a cold Hugging Face Space.
+4. In Project Settings → Functions, enable Fluid Compute and raise **Function Max Duration** to 60s (this is a project-level dashboard setting, not `vercel.json` — the legacy `builds`/`routes` config used here can't be combined with a `functions` block in `vercel.json`, so max duration is set in the dashboard instead). Hobby's default without this is only 10s, too short for a cold Hugging Face Space.
 5. `vercel --prod` to deploy, then hit `https://<project>.vercel.app/health` to confirm the deployment and env vars are good.
 
 ## Known limitation
