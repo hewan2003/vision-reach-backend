@@ -25,6 +25,13 @@ async def save_upload_to_tmp(file: UploadFile) -> str:
     return tmp_path
 
 
+def write_bytes_to_tmp(contents: bytes, suffix: str = ".jpg") -> str:
+    tmp_path = os.path.join(tempfile.gettempdir(), f"{uuid.uuid4().hex}{suffix}")
+    with open(tmp_path, "wb") as f:
+        f.write(contents)
+    return tmp_path
+
+
 def run_gradio_predict(space: str, token: str, image_path: str) -> dict:
     try:
         client = Client(space, token=token, httpx_kwargs={"timeout": GRADIO_TIMEOUT_SECONDS})
